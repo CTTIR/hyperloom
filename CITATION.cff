@@ -4,7 +4,7 @@ type: software
 title: 'hyperloom: CTTIR Hyperspectral Imaging Suite'
 authors:
 - family-names: 'Heller'
-  given-names: 'Raban'
+  given-names: 'R.'
   affiliation: Ulm University
 version: 0.2.0
 doi: 10.5281/zenodo.24426398
