@@ -17,14 +17,16 @@ The package installer resolves required dependencies recursively using the
 member package directly after installation; loading \pkg{hyperloom} is not
 required.
 
-Pinning the metapackage alone does not pin its members. Record each member's
-\code{Version} with \code{utils::packageDescription()} for reproducibility.
+Pinning the metapackage alone does not pin its members, and \pkg{hyperloom}
+declares no minimum member versions. Record each member's \code{Version} (and,
+for R-universe or GitHub installations, \code{RemoteSha}) with
+\code{utils::packageDescription()} for reproducibility.
 
 The Cubert CUVIS SDK is not required for a stub installation of \pkg{cuvis.r}.
 SDK-backed operations require separate SDK installation, configuration and
 reinstallation of that member. Optional backends, compilers and system
 libraries are configured as described by the individual packages. Each member
-and external component retains its own license.
+and external component retains its own licence.
 
 The declared R minimum is 4.1.0. The members are not yet on CRAN, so
 \pkg{hyperloom} can only be submitted to CRAN once all four are available

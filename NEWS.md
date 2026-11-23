@@ -5,6 +5,15 @@
   installation instructions in README and the package help page accordingly.
 * Reword the Description in complete sentences and add `cran-comments.md`.
 * Update the maintainer e-mail address to raban.heller@uni-ulm.de.
+* The installed-package test also checks that the suite members it inspects
+  are exactly the packages declared in `Imports`, that the README
+  version-recording snippet works without loading member namespaces, and that
+  hyperloom imports from no namespace.
+* README and the package help page now state that hyperloom declares no
+  minimum member versions (so `upgrade = "never"` keeps older members) and that
+  R-universe builds record `RemoteSha` as well as GitHub installs.
+* The documentation uses British English (`Language: en-GB`).
+* `CITATION.cff` names the author as R. Heller.
 * Includes the unreleased 0.1.2 changes listed below.
 
 # hyperloom 0.1.2 (development version, not released)
@@ -20,11 +29,8 @@
 
 * The logo marks the suite with the CTTIR gold border it shares with cttiR,
   while keeping its topic colours.
-
 * Standardize the named v5 package logo across README, documentation pages
   and available application headers, with matching light and dark artwork.
-
-
 * Simplify the metapackage to an installation-only framework.
 * Declare the four suite members as required installation dependencies without
   attaching them when the metapackage is loaded.
