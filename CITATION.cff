@@ -6,6 +6,26 @@ authors:
 - family-names: 'Heller'
   given-names: 'R.'
   affiliation: Ulm University
+- family-names: Al-Halabi
+  given-names: Obada T.
+- family-names: Younsi
+  given-names: Alexander
+- family-names: Achatz
+  given-names: Gerhard
+- family-names: Franke
+  given-names: Axel
+- family-names: Steinestel
+  given-names: Konrad
+- family-names: Haase
+  given-names: Hajo
+- family-names: Forstmeier
+  given-names: Vinzent
+- family-names: Hannemann
+  given-names: Michael
+- family-names: Rothmiller
+  given-names: Simone
+- family-names: Studier-Fischer
+  given-names: Alexander
 version: 0.2.0
 doi: 10.5281/zenodo.24426398
 repository-code: https://github.com/CTTIR/hyperloom
