@@ -3,7 +3,8 @@ Type: Package
 Title: CTTIR Hyperspectral Imaging Suite
 Version: 0.2.0
 Authors@R: person("R.", "Heller", email = "raban.heller@uni-ulm.de",
-    role = c("aut", "cre", "cph"))
+    role = c("aut", "cre", "cph"),
+      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"))
 Description: Provides an installation framework for the CTTIR hyperspectral
     imaging suite. It declares 'hyperspectR', 'hyperspectaculR', 'cuvis.r' and
     'tivis.r' as required dependencies so that package installers resolve and
