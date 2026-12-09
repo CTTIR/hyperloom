@@ -3,7 +3,8 @@ Type: Package
 Title: CTTIR Hyperspectral Imaging Suite
 Version: 0.2.0
 Authors@R: c(
-    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph")),
+    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph"),
+      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin")),
     person("Obada T.", "Al-Halabi", role = "aut"),
     person("Alexander", "Younsi", role = "aut"),
     person("Gerhard", "Achatz", role = "aut"),
