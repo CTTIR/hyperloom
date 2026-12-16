@@ -2,7 +2,7 @@ url: https://cttir.github.io/hyperloom/
 template:
   package: themakR
 development:
-  mode: auto
+  mode: release
 home:
   title: hyperloom
   description: >

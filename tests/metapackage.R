@@ -13,6 +13,7 @@ check(identical(hyperloom::hyperloom_packages(), members),
           setequal(declared, c(members, "cli")), !anyDuplicated(declared),
           identical(search(), before), !anyNA(hyperloom::hyperloom_status()$version),
           !nrow(hyperloom::hyperloom_conflicts()))
+# A user may already be working with an individual member.
 suppressPackageStartupMessages(library(hypervideoR))
 initial <- search()
 captured <- capture.output(suppressPackageStartupMessages(library(hyperloom)),
@@ -22,6 +23,7 @@ check(!length(captured), all(hyperloom_status()$attached),
           all(initial %in% search()), !anyDuplicated(search()),
           identical(hv_example, hypervideoR::hv_example),
           identical(qp_hsi_validate, qupflowR::qp_hsi_validate))
+if (cuvis.r::cuvis_available()) check(!cuvis.r::cuvis_is_initialized())
 # The inspector must not force promises or active bindings in the caller.
 local({
   env <- new.env()
