@@ -26,3 +26,8 @@ Remotes: CTTIR/hypervideoR
 Additional_repositories: https://cttir.r-universe.dev
 Encoding: UTF-8
 Language: en-GB
+Suggests:
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Config/Needs/website: CTTIR/themakR

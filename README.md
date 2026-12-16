@@ -4,6 +4,8 @@
 Zenodo DOI reserved for the release: `10.5281/zenodo.24426398` (not yet published).
 
 
+[CTTIR](https://cttir.github.io/website/) · [Hyperspectral imaging](https://cttir.github.io/website/projects/hsi-tissue-characterization/) · [hypervideoR](https://github.com/CTTIR/hypervideoR)
+
 **CTTIR Hyperspectral Imaging Suite**
 
 `hyperloom` is an installation framework for these five packages and their
@@ -16,6 +18,34 @@ required R dependencies:
 | [cuvis.r](https://github.com/CTTIR/cuvis.r) | Cubert CUVIS recordings |
 | [tivis.r](https://github.com/CTTIR/tivis.r) | TIVITA recordings |
 | [hypervideoR](https://github.com/CTTIR/hypervideoR) | Indexed spectral recordings, scan series, time and quality evidence |
+
+## Quickstart
+
+Check which suite members are installed, then run a synthetic recording
+through the reader. These steps require no files or instrument software.
+
+```r
+members <- c("cuvis.r", "tivis.r", "hyperspectR", "hyperspectaculR", "hypervideoR")
+vapply(members, function(p) as.character(utils::packageVersion(p)), character(1))
+x <- hypervideoR::hv_source(array(1:24, c(2, 3, 2, 2)), ticks = c(0, 80))
+h <- hypervideoR::hv_open(x)
+block <- tryCatch(hypervideoR::hv_read_block(h, slots = c(2L, 1L)),
+                  finally = hypervideoR::hv_close(h))
+block$frames[c("slot", "time")]
+```
+
+The requested order is slot 2 then slot 1. Capture times stay attached
+to their original slots. Use the member packages directly.
+
+## Guides
+
+| Guide | What you will learn |
+|:--|:--|
+| [Choose a workflow](https://github.com/CTTIR/hyperloom/blob/main/vignettes/hyperloom.Rmd) | Record installed versions, verify reader availability and inspect a synthetic block. |
+| [TIVITA scans](https://github.com/CTTIR/tivis.r/blob/main/vignettes/tivis.Rmd) | Select the native grid and inspect a scan before building a cube. |
+| [Cubert measurements](https://github.com/CTTIR/cuvis.r/blob/main/vignettes/cuvis-r-intro.Rmd) | Check the SDK and read original slots before processing. |
+| [Recorded replay](https://github.com/CTTIR/hypervideoR/blob/main/vignettes/recorded-replay.Rmd) | Retain timestamps, unknown support and gaps during a replay. |
+| [Spectral compositions](https://github.com/CTTIR/hyperspectaculR/blob/main/vignettes/hyperspectaculR.Rmd) | Report measured bands and colour scales alongside a comparison. |
 
 ## Installation
 
