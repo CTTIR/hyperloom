@@ -6,7 +6,7 @@ Zenodo DOI reserved for the release: `10.5281/zenodo.24426398` (not yet publishe
 
 **CTTIR Hyperspectral Imaging Suite**
 
-`hyperloom` is an installation framework for these four packages and their
+`hyperloom` is an installation framework for these five packages and their
 required R dependencies:
 
 | Package | Role |
@@ -15,11 +15,20 @@ required R dependencies:
 | [hyperspectaculR](https://github.com/CTTIR/hyperspectaculR) | Hyperspectral visualisation |
 | [cuvis.r](https://github.com/CTTIR/cuvis.r) | Cubert CUVIS recordings |
 | [tivis.r](https://github.com/CTTIR/tivis.r) | TIVITA recordings |
+| [hypervideoR](https://github.com/CTTIR/hypervideoR) | Indexed spectral recordings, scan series, time and quality evidence |
 
 ## Installation
 
-The packages declare R 4.1 or later. Install the suite from the CTTIR
-R-universe, which builds all four members together with hyperloom:
+The packages declare R 4.1 or later. For a development installation with the latest interfaces, use a fresh library and install the readers first.
+
+```r
+for (pkg in c("tivis.r", "cuvis.r", "hyperspectR", "hyperspectaculR",
+              "hypervideoR", "hyperloom")) {
+  remotes::install_github(paste0("CTTIR/", pkg), upgrade = "never")
+}
+```
+
+Once all five builds are available, the CTTIR R-universe can resolve the full suite.
 
 ```r
 install.packages(
@@ -28,7 +37,7 @@ install.packages(
 )
 ```
 
-The package metadata declares all four members as required dependencies and
+The package metadata declares all five members as required dependencies and
 names the CTTIR R-universe in `Additional_repositories`, so installers resolve
 the members and their required dependencies recursively. Installing from a
 GitHub checkout also works, for example with
@@ -67,7 +76,7 @@ instruments or install software when loaded.
 Record the installed suite without loading its analysis or instrument code:
 
 ```r
-members <- c("hyperspectR", "hyperspectaculR", "cuvis.r", "tivis.r")
+members <- c("hyperspectR", "hyperspectaculR", "cuvis.r", "tivis.r", "hypervideoR")
 versions <- lapply(members, function(package) {
   utils::packageDescription(package, fields = c("Version", "RemoteSha"))
 })
@@ -78,9 +87,7 @@ versions
 `RemoteSha` is recorded by R-universe builds and by GitHub installs made with
 `remotes` or `pak`; installing a local source tree with `R CMD INSTALL` or
 `remotes::install_local()` leaves it `NA`.
-hyperloom is not yet on CRAN: its four members are distributed through the
-CTTIR R-universe, and hyperloom can only be submitted to CRAN once all of them
-are available there.
+The suite can be submitted to CRAN once all five members are available there.
 
 ## Licence
 
@@ -91,3 +98,20 @@ and external components retain their own licences.
 
 Editable R sources and regeneration instructions are in
 [tools/branding](https://github.com/CTTIR/hyperloom/tree/main/tools/branding).
+
+## Verify installed interfaces
+
+The suite remains installation-only. Load the optional runtime check explicitly
+in a separate environment. A linked backend still requires validation against
+an actual source. The check never opens a device or grants scientific clearance.
+
+```r
+checks <- new.env()
+sys.source(system.file("contracts/hsi/v1/qualify.R", package = "hyperloom",
+                       mustWork = TRUE), checks)
+checks$hyperloom_capabilities()[c("feature", "version", "linked", "reason")]
+```
+
+The versioned contract and asymmetric conformance fixture are installed under
+`contracts/hsi/v1`. Frame keys retain the original one-based slot. Grid
+transforms operate on zero-based pixel centres. Unknown quality remains explicit.

@@ -5,7 +5,7 @@
 \title{CTTIR Hyperspectral Imaging Suite}
 \description{
 An installation framework for \pkg{hyperspectR}, \pkg{hyperspectaculR},
-\pkg{cuvis.r}, and \pkg{tivis.r}, together with their required R dependencies.
+\pkg{cuvis.r}, \pkg{tivis.r}, and \pkg{hypervideoR}, together with their required R dependencies.
 The metapackage provides no analysis functions and does not attach its members.
 }
 \details{
@@ -29,7 +29,7 @@ libraries are configured as described by the individual packages. Each member
 and external component retains its own licence.
 
 The declared R minimum is 4.1.0. The members are not yet on CRAN, so
-\pkg{hyperloom} can only be submitted to CRAN once all four are available
+\pkg{hyperloom} can only be submitted to CRAN once all five are available
 there.
 }
 \seealso{

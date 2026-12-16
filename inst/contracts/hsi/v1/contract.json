@@ -1,0 +1,12 @@
+{
+  "schema": "hsi/v1",
+  "r_axes": ["row", "column", "band", "slot"],
+  "hdf5_axes": ["slot", "band", "row", "column"],
+  "selectors": "one-based positive integer positions in request order",
+  "geometry": "zero-based centres with child-to-native transform or explicit axis lookup",
+  "identity": ["source_sha256", "stream", "slot"],
+  "quality": ["frame_flags", "quality", "spatial", "band_valid", "valid"],
+  "valid": {"true": "eligible", "false": "excluded", "null": "unverified"},
+  "time": {"capture_tick": "decimal string", "time": "elapsed seconds", "segment": "continuity group"},
+  "controls": {"shape": [3,5,7,4], "ticks": [0,71,143,214], "slots": [4,2], "row": 2, "column": 4, "band": 7, "expected": [416,206]}
+}

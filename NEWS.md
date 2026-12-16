@@ -1,3 +1,7 @@
+# hyperloom (development version)
+
+* Add hypervideoR for indexed spectral recordings. Keep all five member namespaces inactive when loading the metapackage.
+
 # hyperloom 0.2.0
 
 * Prepare for CRAN: remove the `Remotes` field and install the suite through
