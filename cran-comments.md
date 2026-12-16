@@ -1,3 +1,12 @@
+## Development status
+
+The current development build targets R 4.5 and imports nine CTTIR
+packages distributed via GitHub and R-universe. It is not a CRAN release
+candidate. Recheck availability of all dependencies and remove development
+remotes before submission.
+
+## Earlier submission preparation
+
 ## README URL correction (24 November 2026)
 
 The reserved Zenodo DOI is now shown as plain text, without a DOI link or

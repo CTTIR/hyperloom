@@ -1,28 +1,34 @@
 Package: hyperloom
 Type: Package
 Title: CTTIR Hyperspectral Imaging Suite
-Version: 0.2.0.9000
+Version: 0.3.0.9000
 Authors@R: person("R.", "Heller", email = "raban.heller@uni-ulm.de",
     role = c("aut", "cre", "cph"),
       comment = c(affiliation = "Ulm University"))
-Description: Provides an installation framework for the CTTIR hyperspectral
-    imaging suite. It declares 'hyperspectR', 'hyperspectaculR', 'cuvis.r',
-    'tivis.r' and 'hypervideoR' as required dependencies so that package installers resolve and
-    install the suite and its required R dependencies. It provides no analysis
-    functions and does not attach the member packages. Instrument software and
-    optional backends are configured through the individual packages.
+Description: Installs and attaches nine packages for hyperspectral imaging.
+    Inspect TIVITA scans and Cubert recordings, process spectra, replay video,
+    render images, review annotations, segment regions, fit models and check
+    mask exchange with 'QuPath'. Records member versions, reports name
+    conflicts and checks available interfaces without opening instruments.
 License: MIT + file LICENSE
-URL: https://github.com/CTTIR/hyperloom
+URL: https://github.com/CTTIR/hyperloom, https://cttir.github.io/hyperloom/
 BugReports: https://github.com/CTTIR/hyperloom/issues
 Depends:
-    R (>= 4.1.0)
+    R (>= 4.5.0)
 Imports:
-    hyperspectR,
-    hyperspectaculR,
-    cuvis.r,
-    tivis.r,
-    hypervideoR
-Remotes: CTTIR/hypervideoR
+    cli,
+    cuvis.r (>= 0.2.0.9000),
+    tivis.r (>= 0.2.0),
+    hyperspectR (>= 0.3.0),
+    hypervideoR (>= 0.1.0),
+    hyperspectaculR (>= 0.3.0),
+    hyperannotatR (>= 0.4.0),
+    segmantR (>= 0.3.0),
+    hypermodR (>= 0.1.0),
+    qupflowR (>= 0.1.0)
+Remotes: CTTIR/cuvis.r, CTTIR/tivis.r, CTTIR/hyperspectR, CTTIR/hypervideoR,
+    CTTIR/hyperspectaculR, CTTIR/hyperannotatR, CTTIR/segmantR, CTTIR/hypermodR,
+    CTTIR/qupflowR
 Additional_repositories: https://cttir.r-universe.dev
 Encoding: UTF-8
 Language: en-GB

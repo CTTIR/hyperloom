@@ -44,10 +44,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 **CTTIR · Hyperspectral imaging** · [hyperloom](https://github.com/CTTIR/hyperloom) · [Suite](https://github.com/CTTIR/hyperloom)
 
-Start by identifying the recording and checking the installed packages.
-Then read two slots from a synthetic recording. No instrument or private
-data is needed. The metapackage installs dependencies. Each member supplies
-its own functions.
+Follow one synthetic acquisition from an indexed read to a figure, a
+segmentation input and a modelling table. All examples run without a
+camera or study data. Keep the original frame key and count exclusions
+before comparing two routes.
 
 ## Choose a starting point
 
@@ -58,38 +58,31 @@ its own functions.
 | Registered scans or spectral video | Keep [timing and slot identity](https://github.com/CTTIR/hypervideoR/blob/main/vignettes/recorded-replay.Rmd) with each selected block. |
 | Static analysis | Inspect units, wavelengths and support in [hyperspectR](https://github.com/CTTIR/hyperspectR/blob/main/vignettes/hyperspectR.Rmd). |
 | Figure or time trace | Retain [band choices and shared display limits](https://github.com/CTTIR/hyperspectaculR/blob/main/vignettes/hyperspectaculR.Rmd) for the comparison. |
+| Region review | Use [hyperannotatR](https://github.com/CTTIR/hyperannotatR/blob/main/vignettes/partner-interop.Rmd) and [segmantR](https://github.com/CTTIR/segmantR/blob/main/vignettes/protocols-and-interop.Rmd) for masks and region proposals. |
+| Model preparation | Keep groups intact with [hypermodR](https://github.com/CTTIR/hypermodR/blob/main/vignettes/cubert-video.Rmd). |
+| QuPath exchange | Check the [registered mask](https://github.com/CTTIR/qupflowR/blob/main/vignettes/qupflowR.Rmd) against an expected transform. |
 
-## Record the installed versions
+## Inspect before attaching
 
-Use the package metadata to inspect installed versions before loading any
-reader. A local source build may have no recorded revision. Save the same
-information with your analysis and retain a project lockfile.
+Use `hyperloom::hyperloom_status()` to inspect versions without changing
+the search path. A remote revision is present only when the installer
+recorded it. Archive the table and your project lockfile with the analysis.
 
 ```{r versions}
-members <- c(
-  "cuvis.r", "tivis.r", "hyperspectR", "hyperspectaculR", "hypervideoR"
-)
-versions <- vapply(members, function(p) {
-  as.character(utils::packageVersion(p))
-}, character(1))
-versions
+hyperloom::hyperloom_status()[c("package", "version", "attached")]
+library(hyperloom)
+hyperloom_conflicts()
 ```
 
-## Check available interfaces
-
-The optional check below loads member namespaces in the current process.
-It leaves instruments closed. A linked reader still requires a successful
-read against your source, and a successful read alone cannot establish
-calibration or model validity.
+One call attaches all nine members. An existing package keeps its
+position. If a local object masks a function, use an explicit name such
+as `hypervideoR::hv_open()`. The next check inspects interfaces without
+opening hardware. A linked interface still requires a successful read,
+independent calibration evidence and an analysis-specific assessment.
 
 ```{r available}
-checks <- new.env()
-script <- system.file(
-  "contracts/hsi/v1/qualify.R", package = "hyperloom", mustWork = TRUE
-)
-sys.source(script, envir = checks)
-status <- checks$hyperloom_capabilities()
-status[status$package %in% members, c("feature", "linked", "reason")]
+status <- hyperloom_capabilities()
+status[c("feature", "linked", "reason")]
 ```
 
 A stub build of `cuvis.r` can be installed without the SDK. It supports
@@ -118,3 +111,82 @@ The first output column contains 15 and 21 from slot 2. The second
 contains 3 and 9 from slot 1. No quality information was supplied, so
 the observation support remains unknown. Preserve this distinction when
 moving from a demonstration to recorded data.
+
+## Compare a moving signal on one display scale
+
+The example has 17 bands and 17 captures. Choose three original slots
+before plotting. The one-based band index 7 corresponds to the declared
+600 nm centre of this synthetic source. Both ends of the pulse use the
+same limits as its peak. The filmstrip takes positions 1, 2 and 3 in
+this block. Its captions retain original slots 1, 9 and 17. A clipped
+colour is a display decision only.
+
+```{r choose}
+reader <- hv_open(hv_example())
+b <- tryCatch(hv_read_block(reader, slots = c(1, 9, 17)),
+              finally = hv_close(reader))
+b$bands[7, ]
+counts <- hv_quality_report(b)
+counts[c("slot", "time", "included", "excluded", "unknown")]
+```
+
+```{r compare, fig.width=8, fig.height=3.1, fig.alt="Three captures on the same display scale. The centre of the moving target brightens most in slot nine."}
+hv_plot(b, "frames", limits = c(0, 700), band = 7, slots = seq_len(nrow(b$frames)))
+```
+
+The counts cover all bands. To check a single band, compare the state
+reported by the renderer with the corresponding slice. Slot 9 is the
+second column of the selected frame table. Looking it up by slot avoids
+confusing its identity with its position.
+
+```{r renderer}
+j <- match(9, b$frames$slot)
+display <- hsa_display_spec(c(0, 700), unit = "native")
+frame <- hsa_render_frame(b, display, slot = 9, band = 7)
+table(frame$state)
+eligible <- b$valid[, , 7, j] %in% TRUE
+check_support <- function(...) {
+  if (!all(...)) cli::cli_abort("Support changed.", class = "handoff_error")
+}
+check_support(sum(frame$state == "valid") == sum(eligible))
+```
+
+## Keep the same pixels through segmentation and modelling
+
+Use a structural band and a response band to prepare an image. Check
+the original mask before drawing regions. Unknown pixels stay unknown
+when the block is indexed again by its persistent frame identifier.
+
+```{r partners}
+image <- sg_from_hsi_block(b, 9, selection = c(1, 7))
+dataset <- hm_from_hv_block(b)
+one <- hm_read_block(dataset, list(frame_id = b$frames$frame_id[j]))
+check_support(identical(image$metadata$hsi_valid, b$valid[, , c(1, 7), j]),
+          identical(one$qc$valid, b$valid[, , , j, drop = FALSE]))
+table(one$qc$valid, useNA = "always")
+```
+
+The 35 rejected pixels and 35 unresolved pixels per band have different
+interpretations. Review exclusions with the original acquisition. Save
+the transform and review status with any exported mask. Keep all frames
+from one participant in the same split when training or evaluating
+a model.
+
+## Rehearse a missing capture
+
+Repeat the selection after removing the peak. The slot still exists in
+the index, so the loss is visible without joining its neighbours.
+
+```{r gap}
+reader <- hv_open(hv_example(gap = TRUE))
+gap <- tryCatch(hv_read_block(reader, slots = 8:10, bands = 7),
+                finally = hv_close(reader))
+report <- hv_quality_report(gap)
+report[c("slot", "state", "samples", "included")]
+check_support(report$state[2] == "missing", report$included[2] == 0)
+```
+
+An unavailable capture cannot supply a peak measurement. Carry the
+missing state through time summaries and report supported duration.
+For a real scan, also record the source digest, log context and whether
+band centres were supplied, measured or unknown.

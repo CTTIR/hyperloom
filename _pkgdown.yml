@@ -1,3 +1,4 @@
+url: https://cttir.github.io/hyperloom/
 template:
   package: themakR
 development:
@@ -11,6 +12,7 @@ reference:
   - title: Suite installation
     contents:
       - hyperloom-package
+      - hyperloom_packages
 articles:
   - title: Getting started
     navbar: ~
