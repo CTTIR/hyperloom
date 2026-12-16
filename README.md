@@ -39,11 +39,11 @@ install.packages(
 
 The package metadata declares all five members as required dependencies and
 names the CTTIR R-universe in `Additional_repositories`, so installers resolve
-the members and their required dependencies recursively. Installing from a
-GitHub checkout also works, for example with
-`remotes::install_github("CTTIR/hyperloom", dependencies = NA)`, as long as the
-R-universe repository is reachable; `dependencies = NA` installs required R
-dependencies without requesting every optional package. Pass
+the members and their required dependencies recursively. Installing from
+GitHub with `remotes::install_github("CTTIR/hyperloom", dependencies = NA)`
+uses the public GitHub source for `hypervideoR` via the `Remotes` field.
+The other members need to be installed already or available on R-universe.
+The setting `dependencies = NA` selects required R dependencies. Pass
 `upgrade = "never"` to retain the member versions already installed: hyperloom
 declares no minimum member versions, so an older member is then kept and must
 be updated explicitly when a newer release is needed.
