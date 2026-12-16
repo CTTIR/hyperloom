@@ -1,7 +1,7 @@
 # Exercise the installed metapackage in a fresh R process, without loading its
 # members to inspect them: installation must make them available, not activate
 # their analysis code or optional instrument backends.
-members <- c("hyperspectR", "hyperspectaculR", "cuvis.r", "tivis.r")
+members <- c("hyperspectR", "hyperspectaculR", "cuvis.r", "tivis.r", "hypervideoR")
 
 # The member list used here must be the one the package declares: a member
 # added to or dropped from Imports without updating this test would otherwise

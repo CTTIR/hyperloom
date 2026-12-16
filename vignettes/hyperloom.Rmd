@@ -1,0 +1,120 @@
+---
+title: "Choose a hyperspectral workflow with hyperloom"
+output:
+  rmarkdown::html_vignette:
+    css: hsi-vignette.css
+vignette: >
+  %\VignetteIndexEntry{Choose a hyperspectral workflow with hyperloom}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+resource_files:
+  - figures/logo.svg
+  - figures/logo-dark.svg
+---
+
+<!-- cttir-vignette-logo: start -->
+<style>
+.cttir-vignette-logo { float: right; width: 120px; max-width: 30%; margin: 0 0 1rem 1.5rem; }
+.cttir-vignette-logo img { width: 100%; height: auto; border: 0; background: transparent; box-shadow: none; }
+.cttir-vignette-logo .cttir-vignette-logo-light { display: block; }
+.cttir-vignette-logo .cttir-vignette-logo-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .cttir-vignette-logo .cttir-vignette-logo-light { display: none; }
+  .cttir-vignette-logo .cttir-vignette-logo-dark { display: block; }
+}
+[data-bs-theme="light"] .cttir-vignette-logo .cttir-vignette-logo-light { display: block; }
+[data-bs-theme="light"] .cttir-vignette-logo .cttir-vignette-logo-dark { display: none; }
+[data-bs-theme="dark"] .cttir-vignette-logo .cttir-vignette-logo-light { display: none; }
+[data-bs-theme="dark"] .cttir-vignette-logo .cttir-vignette-logo-dark { display: block; }
+</style>
+<div class="cttir-vignette-logo">
+  <img class="cttir-vignette-logo-light" src="figures/logo.svg" alt="hyperloom logo" width="120" height="139" />
+  <img class="cttir-vignette-logo-dark" src="figures/logo-dark.svg" alt="hyperloom logo" width="120" height="139" />
+</div>
+<!-- cttir-vignette-logo: end -->
+
+<style>
+/* The pkgdown article header already shows the logo; hide this copy there. */
+.template-article .cttir-vignette-logo { display: none; }
+</style>
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+**CTTIR · Hyperspectral imaging** · [hyperloom](https://github.com/CTTIR/hyperloom) · [Suite](https://github.com/CTTIR/hyperloom)
+
+Start by identifying the recording and checking the installed packages.
+Then read two slots from a synthetic recording. No instrument or private
+data is needed. The metapackage installs dependencies. Each member supplies
+its own functions.
+
+## Choose a starting point
+
+| Input | First step |
+|:--|:--|
+| TIVITA scan | Inspect the [scan header and storage order](https://github.com/CTTIR/tivis.r/blob/main/vignettes/tivis.Rmd) before declaring wavelengths. |
+| Cubert shot or recorded session | Check [SDK availability and physical slots](https://github.com/CTTIR/cuvis.r/blob/main/vignettes/cuvis-r-intro.Rmd) before requesting a new reconstruction. |
+| Registered scans or spectral video | Keep [timing and slot identity](https://github.com/CTTIR/hypervideoR/blob/main/vignettes/recorded-replay.Rmd) with each selected block. |
+| Static analysis | Inspect units, wavelengths and support in [hyperspectR](https://github.com/CTTIR/hyperspectR/blob/main/vignettes/hyperspectR.Rmd). |
+| Figure or time trace | Retain [band choices and shared display limits](https://github.com/CTTIR/hyperspectaculR/blob/main/vignettes/hyperspectaculR.Rmd) for the comparison. |
+
+## Record the installed versions
+
+Use the package metadata to inspect installed versions before loading any
+reader. A local source build may have no recorded revision. Save the same
+information with your analysis and retain a project lockfile.
+
+```{r versions}
+members <- c(
+  "cuvis.r", "tivis.r", "hyperspectR", "hyperspectaculR", "hypervideoR"
+)
+versions <- vapply(members, function(p) {
+  as.character(utils::packageVersion(p))
+}, character(1))
+versions
+```
+
+## Check available interfaces
+
+The optional check below loads member namespaces in the current process.
+It leaves instruments closed. A linked reader still requires a successful
+read against your source, and a successful read alone cannot establish
+calibration or model validity.
+
+```{r available}
+checks <- new.env()
+script <- system.file(
+  "contracts/hsi/v1/qualify.R", package = "hyperloom", mustWork = TRUE
+)
+sys.source(script, envir = checks)
+status <- checks$hyperloom_capabilities()
+status[status$package %in% members, c("feature", "linked", "reason")]
+```
+
+A stub build of `cuvis.r` can be installed without the SDK. It supports
+installation checks while access to Cubert files requires a linked build.
+
+## Read slots in requested order
+
+The synthetic source has two rows, three columns, two bands and two
+physical slots. We request slot 2 first and restrict the read to one
+pixel. Timing stays attached to the original slot regardless of order.
+
+```{r slots}
+signal <- array(1:24, c(2, 3, 2, 2))
+source <- hypervideoR::hv_source(signal, ticks = c(0, 80))
+reader <- hypervideoR::hv_open(source)
+block <- tryCatch(
+  hypervideoR::hv_read_block(reader, slots = c(2L, 1L), rows = 1L, cols = 2L),
+  finally = hypervideoR::hv_close(reader)
+)
+block$frames[c("slot", "time")]
+block$values[1, 1, , ]
+all(is.na(block$valid))
+```
+
+The first output column contains 15 and 21 from slot 2. The second
+contains 3 and 9 from slot 1. No quality information was supplied, so
+the observation support remains unknown. Preserve this distinction when
+moving from a demonstration to recorded data.

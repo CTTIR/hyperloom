@@ -1,0 +1,18 @@
+template:
+  package: themakR
+development:
+  mode: auto
+home:
+  title: hyperloom
+  description: >
+    Install the CTTIR hyperspectral imaging suite, check package versions
+    and choose a reader for a scan or spectral recording.
+reference:
+  - title: Suite installation
+    contents:
+      - hyperloom-package
+articles:
+  - title: Getting started
+    navbar: ~
+    contents:
+      - hyperloom
