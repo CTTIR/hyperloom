@@ -99,7 +99,10 @@ the temporal analysis into plotting and segmentation.
 inputs <- hyperloom_preflight(c("acquisition", "reference", "response"))
 video <- hyperloom_preflight(c("temporal", "display", "stability"))
 rbind(inputs, video)[c("step", "package", "available", "reason", "missing")]
-stopifnot(!any(inputs$qualified), !any(video$qualified))
+if (!isFALSE(any(inputs$qualified, video$qualified))) {
+  cli::cli_abort("Unexpected workflow qualification.",
+                 class = "hyperloom_example_error")
+}
 ```
 
 For regions, check `layers` before resolving overlapping annotations and
