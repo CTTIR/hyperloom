@@ -1,6 +1,13 @@
-# hyperloom (development version)
+# hyperloom 0.4.0
 
-* Add hypervideoR for indexed spectral recordings. Keep all five member namespaces inactive when loading the metapackage.
+* Check the exact interfaces needed for each analysis with
+  `hyperloom_preflight()`. Older member builds can share a version number.
+
+* Attach the nine suite members with `library(hyperloom)`. The complete suite
+  now requires R 4.5 or later for qupflowR.
+* Inspect versions, conflicts and interfaces without opening an instrument.
+  Namespace-only use leaves the search path unchanged. The installed v1
+  capability script delegates to the exported function and includes mask handoff.
 
 # hyperloom 0.2.0
 

@@ -1,32 +1,23 @@
-## README URL correction (24 November 2026)
+## Submission status
 
-The reserved Zenodo DOI is now shown as plain text, without a DOI link or
-badge. R's URL extraction confirms that the README no longer exposes the
-unpublished DOI as a URL. The DOI-related findings below describe earlier
-checks, before this correction; the reservation has not been published.
-
-## Submission
-
-This is a new submission — **not yet submittable**.
-
-hyperloom is an installation-only metapackage. It `Imports` the four members
-of the CTTIR hyperspectral imaging suite ('hyperspectR', 'hyperspectaculR',
-'cuvis.r', 'tivis.r'), which are currently distributed through
-<https://cttir.r-universe.dev> (declared in `Additional_repositories`) and are
-not yet on CRAN. CRAN does not accept strong dependencies on packages outside
-the mainstream repositories, so hyperloom can only be submitted after all four
-members have been accepted on CRAN.
+hyperloom 0.4.0 is a prepared source candidate, not yet submittable to CRAN.
+It requires R 4.5 or later and installs and attaches nine CTTIR imaging
+packages: cuvis.r, tivis.r, hyperspectR, hypervideoR, hyperspectaculR,
+hyperannotatR, segmantR, hypermodR and qupflowR. These required packages
+are available from the declared `Additional_repositories` repository,
+<https://cttir.r-universe.dev>, but are not yet on CRAN/Bioconductor.
+All nine must be accepted before hyperloom can be submitted. Required
+dependencies have been retained; the development `Remotes` field is removed.
 
 ## Test environments
 
-* Local: macOS (aarch64-apple-darwin), R 4.6.1, 14 November 2026:
-  full `R CMD check --as-cran` on the built source tarball, including
-  PDF manual compilation with TinyTeX (TeX Live 2026) and HTML manual
-  validation. This supersedes the earlier local check environment.
-* GitHub Actions (r-lib/actions v2, `--as-cran`):
-  * macOS-latest (release)
-  * windows-latest (release)
-  * ubuntu-latest (devel, release, oldrel-1)
+* Local: Ubuntu Linux (x86_64), R 4.6.2, 17 December 2026 (UTC):
+  full `R CMD build` and `R CMD check --as-cran`, including examples,
+  conformance and attachment tests, rebuilt vignettes and PDF/HTML manuals.
+  The current member sources were installed in an isolated library; cuvis.r
+  used its documented no-SDK mode. This does not qualify camera operation.
+* Historical Linux, Windows and macOS results concern earlier source
+  revisions. Hosted platform checks are required for this candidate.
 
 ## R CMD check results
 
@@ -36,20 +27,15 @@ members have been accepted on CRAN.
   Maintainer: 'R. Heller <raban.heller@uni-ulm.de>'
   New submission
   Strong dependencies not in the CRAN or BioC software repositories:
-    hyperspectR, hyperspectaculR, cuvis.r, tivis.r
+    cuvis.r, tivis.r, hyperspectR, hypervideoR, hyperspectaculR,
+    hyperannotatR, segmantR, hypermodR, qupflowR
   Availability using Additional_repositories specification: all yes
   (https://cttir.r-universe.dev)
-  Found the following (possibly) invalid URLs:
-    URL: https://doi.org/10.5281/zenodo.24426398
-      From: README.md
-      Status: 404
 
-  This WARNING is the submission blocker described above; it disappears
-  once the four members are on CRAN. The DOI is reserved on Zenodo and
-  resolves once the record is published. The ordinary checks (GitHub Actions,
-  without the incoming-feasibility step) pass with 0 errors, 0 warnings and
-  0 notes.
+All remaining checks pass, including namespace-only search-path preservation,
+member attachment, conflict inspection and suppression of startup messages.
+The current full check reports no invalid URLs.
 
 ## Downstream dependencies
 
-There are currently no downstream dependencies on CRAN.
+There are currently no reverse dependencies on CRAN.

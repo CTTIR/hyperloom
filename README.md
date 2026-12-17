@@ -8,116 +8,92 @@ Zenodo DOI reserved for the release: `10.5281/zenodo.24426398` (not yet publishe
 
 **CTTIR Hyperspectral Imaging Suite**
 
-`hyperloom` is an installation framework for these five packages and their
-required R dependencies:
+One installation brings together the nine packages used to move from
+a TIVITA scan or a Cubert recording to a reviewed, traceable analysis.
+`library(hyperloom)` attaches all nine and prints their versions and any
+name conflicts. You can also use each member independently.
 
-| Package | Role |
-|:--|:--|
-| [hyperspectR](https://github.com/CTTIR/hyperspectR) | Hyperspectral processing and analysis |
-| [hyperspectaculR](https://github.com/CTTIR/hyperspectaculR) | Hyperspectral visualisation |
-| [cuvis.r](https://github.com/CTTIR/cuvis.r) | Cubert CUVIS recordings |
-| [tivis.r](https://github.com/CTTIR/tivis.r) | TIVITA recordings |
-| [hypervideoR](https://github.com/CTTIR/hypervideoR) | Indexed spectral recordings, scan series, time and quality evidence |
+## Install
+
+The full suite needs **R 4.5 or later** because qupflowR requires it.
+For the latest development sources use a fresh project library and a
+working compiler for source dependencies.
+
+```r
+# Once per project, with pak installed
+pak::pkg_install("CTTIR/hyperloom")
+```
+
+For the version indexed by [CTTIR R-universe](https://cttir.r-universe.dev/hyperloom),
+use the repository installer. Check for version 0.4.0 or later before
+using the attachment helpers. The index can lag behind GitHub.
+
+```r
+install.packages("hyperloom", repos = c(
+  "https://cttir.r-universe.dev", "https://cloud.r-project.org"
+))
+```
+
+The synthetic examples work without vendor software. Cubert file access
+requires [a linked cuvis.r build](https://github.com/CTTIR/cuvis.r#installation).
+A stub installation leaves those operations unavailable. Camera, Java,
+model and GPU runtimes are never installed or started during attachment.
 
 ## Quickstart
 
-Check which suite members are installed, then run a synthetic recording
-through the reader. These steps require no files or instrument software.
-
 ```r
-members <- c("cuvis.r", "tivis.r", "hyperspectR", "hyperspectaculR", "hypervideoR")
-vapply(members, function(p) as.character(utils::packageVersion(p)), character(1))
-x <- hypervideoR::hv_source(array(1:24, c(2, 3, 2, 2)), ticks = c(0, 80))
-h <- hypervideoR::hv_open(x)
-block <- tryCatch(hypervideoR::hv_read_block(h, slots = c(2L, 1L)),
-                  finally = hypervideoR::hv_close(h))
-block$frames[c("slot", "time")]
+library(hyperloom)
+hyperloom_status()
+hyperloom_conflicts()
+hyperloom_preflight(c("temporal", "display", "stability"))
+
+reader <- hv_open(hv_example(gap = TRUE))
+block <- tryCatch(hv_read_block(reader, slots = 8:10, bands = 7),
+                  finally = hv_close(reader))
+hv_quality_report(block)[c("slot", "state", "included", "excluded", "unknown")]
 ```
 
-The requested order is slot 2 then slot 1. Capture times stay attached
-to their original slots. Use the member packages directly.
+Slot 9 is missing. Its neighbours retain their original identities.
+Use `package::function` to resolve a name collision. To inspect versions
+without attaching members, use `hyperloom::hyperloom_status()`. Save
+the output and your project lockfile with the analysis. Local source
+installs can have a missing revision. Pinning hyperloom alone does not
+freeze the member builds.
 
-## Guides
+Check `hyperloom_preflight()` when moving a project between machines.
+It identifies missing interfaces even when version numbers agree.
+An available reader still needs a test on the recording. Keep camera
+flags, support masks and calibration records with the analysis.
 
-| Guide | What you will learn |
+## Choose a workflow
+
+| Worked guide | Start here to |
 |:--|:--|
-| [Choose a workflow](https://github.com/CTTIR/hyperloom/blob/main/vignettes/hyperloom.Rmd) | Record installed versions, verify reader availability and inspect a synthetic block. |
-| [TIVITA scans](https://github.com/CTTIR/tivis.r/blob/main/vignettes/tivis.Rmd) | Select the native grid and inspect a scan before building a cube. |
-| [Cubert measurements](https://github.com/CTTIR/cuvis.r/blob/main/vignettes/cuvis-r-intro.Rmd) | Check the SDK and read original slots before processing. |
-| [Recorded replay](https://github.com/CTTIR/hypervideoR/blob/main/vignettes/recorded-replay.Rmd) | Retain timestamps, unknown support and gaps during a replay. |
-| [Spectral compositions](https://github.com/CTTIR/hyperspectaculR/blob/main/vignettes/hyperspectaculR.Rmd) | Report measured bands and colour scales alongside a comparison. |
+| [cuvis.r](https://github.com/CTTIR/cuvis.r/blob/main/vignettes/cuvis-r-calibration.Rmd) | Inspect Cubert slots, stored channels and original references |
+| [tivis.r](https://github.com/CTTIR/tivis.r/blob/main/vignettes/tivis.Rmd) | Verify a scan's orientation, band evidence and log |
+| [hyperspectR](https://github.com/CTTIR/hyperspectR/blob/main/vignettes/hyperspectR.Rmd) | Process cubes and check spectral support |
+| [hypervideoR](https://github.com/CTTIR/hypervideoR/blob/main/guides/hypervideoR.md) | Compare a signal across time and measure gaps |
+| [hyperspectaculR](https://github.com/CTTIR/hyperspectaculR/blob/main/vignettes/hyperspectaculR.Rmd) | Render a frame with fixed limits |
+| [hyperannotatR](https://github.com/CTTIR/hyperannotatR/blob/main/vignettes/partner-interop.Rmd) | Review regions and record changes |
+| [segmantR](https://github.com/CTTIR/segmantR/blob/main/vignettes/protocols-and-interop.Rmd) | Segment supported pixels and propose regions |
+| [hypermodR](https://github.com/CTTIR/hypermodR/blob/main/vignettes/cubert-video.Rmd) | Keep acquisition identities through model preparation |
+| [qupflowR](https://github.com/CTTIR/qupflowR/blob/main/vignettes/qupflowR.Rmd) | Check registered mask exchange with QuPath |
 
-## Installation
+Run the [suite vignette](https://cttir.github.io/hyperloom/articles/hyperloom.html) for a worked handoff,
+or follow the [CTTIR walkthrough](https://cttir.github.io/website/projects/hsi-tissue-characterization/)
+through a simulated experiment.
 
-The packages declare R 4.1 or later. For a development installation with the latest interfaces, use a fresh library and install the readers first.
-
-```r
-for (pkg in c("tivis.r", "cuvis.r", "hyperspectR", "hyperspectaculR",
-              "hypervideoR", "hyperloom")) {
-  remotes::install_github(paste0("CTTIR/", pkg), upgrade = "never")
-}
-```
-
-Once all five builds are available, the CTTIR R-universe can resolve the full suite.
+## Check the runtime
 
 ```r
-install.packages(
-  "hyperloom",
-  repos = c("https://cttir.r-universe.dev", "https://cloud.r-project.org")
-)
+hyperloom::hyperloom_capabilities()[c("feature", "version", "linked", "reason")]
 ```
 
-The package metadata declares all five members as required dependencies and
-names the CTTIR R-universe in `Additional_repositories`, so installers resolve
-the members and their required dependencies recursively. Installing from
-GitHub with `remotes::install_github("CTTIR/hyperloom", dependencies = NA)`
-uses the public GitHub source for `hypervideoR` via the `Remotes` field.
-The other members need to be installed already or available on R-universe.
-The setting `dependencies = NA` selects required R dependencies. Pass
-`upgrade = "never"` to retain the member versions already installed: hyperloom
-declares no minimum member versions, so an older member is then kept and must
-be updated explicitly when a newer release is needed.
-
-Pinning only hyperloom does not pin its members. Record the actual versions
-(and, for R-universe or GitHub installations, revisions) for a reproducible
-analysis, and use a project dependency lockfile when recreating that
-environment.
-
-`cuvis.r` can compile in stub mode without the Cubert CUVIS SDK, allowing the
-suite to install. SDK-backed operations then remain unavailable. Install and
-configure the SDK and reinstall `cuvis.r` as described in its documentation
-before using those operations. Source installs of compiled dependencies need a
-compiler and platform-specific system libraries. Optional backends remain under
-the control of the member packages.
-
-## After installation
-
-Use the member packages directly, for example:
-
-```r
-cube <- hyperspectR::hs_example_cube()
-hyperspectR::hs_plot_rgb(cube)
-```
-
-There is no need to run `library(hyperloom)`. The metapackage provides no
-analysis functions, does not attach the member packages, and does not start
-instruments or install software when loaded.
-
-Record the installed suite without loading its analysis or instrument code:
-
-```r
-members <- c("hyperspectR", "hyperspectaculR", "cuvis.r", "tivis.r", "hypervideoR")
-versions <- lapply(members, function(package) {
-  utils::packageDescription(package, fields = c("Version", "RemoteSha"))
-})
-names(versions) <- members
-versions
-```
-
-`RemoteSha` is recorded by R-universe builds and by GitHub installs made with
-`remotes` or `pak`; installing a local source tree with `R CMD INSTALL` or
-`remotes::install_local()` leaves it `NA`.
-The suite can be submitted to CRAN once all five members are available there.
+A linked interface still needs a successful read. Preserve unknown quality,
+nominal wavelengths and instrument warnings. Quantitative comparisons
+require independent calibration and matched support. The installed
+`contracts/hsi/v1` fixture describes the shared axis order, frame keys and
+zero-based pixel centres.
 
 ## Licence
 
@@ -128,20 +104,3 @@ and external components retain their own licences.
 
 Editable R sources and regeneration instructions are in
 [tools/branding](https://github.com/CTTIR/hyperloom/tree/main/tools/branding).
-
-## Verify installed interfaces
-
-The suite remains installation-only. Load the optional runtime check explicitly
-in a separate environment. A linked backend still requires validation against
-an actual source. The check never opens a device or grants scientific clearance.
-
-```r
-checks <- new.env()
-sys.source(system.file("contracts/hsi/v1/qualify.R", package = "hyperloom",
-                       mustWork = TRUE), checks)
-checks$hyperloom_capabilities()[c("feature", "version", "linked", "reason")]
-```
-
-The versioned contract and asymmetric conformance fixture are installed under
-`contracts/hsi/v1`. Frame keys retain the original one-based slot. Grid
-transforms operate on zero-based pixel centres. Unknown quality remains explicit.
