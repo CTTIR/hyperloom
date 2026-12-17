@@ -45,6 +45,7 @@ model and GPU runtimes are never installed or started during attachment.
 library(hyperloom)
 hyperloom_status()
 hyperloom_conflicts()
+hyperloom_preflight(c("temporal", "display", "stability"))
 
 reader <- hv_open(hv_example(gap = TRUE))
 block <- tryCatch(hv_read_block(reader, slots = 8:10, bands = 7),
@@ -58,6 +59,11 @@ without attaching members, use `hyperloom::hyperloom_status()`. Save
 the output and your project lockfile with the analysis. Local source
 installs can have a missing revision. Pinning hyperloom alone does not
 freeze the member builds.
+
+Check `hyperloom_preflight()` when moving a project between machines.
+It identifies missing interfaces even when version numbers agree.
+An available reader still needs a test on the recording. Keep camera
+flags, support masks and calibration records with the analysis.
 
 ## Choose a workflow
 

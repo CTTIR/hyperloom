@@ -88,6 +88,26 @@ status[c("feature", "linked", "reason")]
 A stub build of `cuvis.r` can be installed without the SDK. It supports
 installation checks while access to Cubert files requires a linked build.
 
+## Verify the interfaces used in the analysis
+
+Two installations can report the same version while providing different
+functions. Check just the steps you need before reading a recording. The
+first table checks two separate acquisition routes. The second follows
+the temporal analysis into plotting and segmentation.
+
+```{r workflow-steps}
+inputs <- hyperloom_preflight(c("acquisition", "reference", "response"))
+video <- hyperloom_preflight(c("temporal", "display", "stability"))
+rbind(inputs, video)[c("step", "package", "available", "reason", "missing")]
+stopifnot(!any(inputs$qualified), !any(video$qualified))
+```
+
+For regions, check `layers` before resolving overlapping annotations and
+`registration` before exchanging pixel centres. Use `assessment` for
+independently designated holdouts. Declare any shared animal or acquisition
+identities before training. Neither a readable source nor a successful
+software check establishes independence or calibration.
+
 ## Read slots in requested order
 
 The synthetic source has two rows, three columns, two bands and two

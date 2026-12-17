@@ -1,4 +1,5 @@
 export(hyperloom_capabilities)
 export(hyperloom_conflicts)
 export(hyperloom_packages)
+export(hyperloom_preflight)
 export(hyperloom_status)

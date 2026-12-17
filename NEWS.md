@@ -1,5 +1,8 @@
 # hyperloom 0.4.0
 
+* Check the exact interfaces needed for each analysis with
+  `hyperloom_preflight()`. Older member builds can share a version number.
+
 * Attach the nine suite members with `library(hyperloom)`. The complete suite
   now requires R 4.5 or later for qupflowR.
 * Inspect versions, conflicts and interfaces without opening an instrument.
