@@ -1,4 +1,4 @@
-# hyperloom (development version)
+# hyperloom 0.4.0
 
 * Attach the nine suite members with `library(hyperloom)`. The complete suite
   now requires R 4.5 or later for qupflowR.

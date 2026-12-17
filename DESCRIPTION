@@ -1,7 +1,7 @@
 Package: hyperloom
 Type: Package
 Title: CTTIR Hyperspectral Imaging Suite
-Version: 0.3.0.9000
+Version: 0.4.0
 Authors@R: person("R.", "Heller", email = "raban.heller@uni-ulm.de",
     role = c("aut", "cre", "cph"),
       comment = c(affiliation = "Ulm University"))
@@ -26,9 +26,6 @@ Imports:
     segmantR (>= 0.3.0),
     hypermodR (>= 0.1.0),
     qupflowR (>= 0.1.0)
-Remotes: CTTIR/cuvis.r, CTTIR/tivis.r, CTTIR/hyperspectR, CTTIR/hypervideoR,
-    CTTIR/hyperspectaculR, CTTIR/hyperannotatR, CTTIR/segmantR, CTTIR/hypermodR,
-    CTTIR/qupflowR
 Additional_repositories: https://cttir.r-universe.dev
 Encoding: UTF-8
 Language: en-GB

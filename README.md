@@ -25,7 +25,7 @@ pak::pkg_install("CTTIR/hyperloom")
 ```
 
 For the version indexed by [CTTIR R-universe](https://cttir.r-universe.dev/hyperloom),
-use the repository installer. Check for version 0.3.0.9000 or later before
+use the repository installer. Check for version 0.4.0 or later before
 using the attachment helpers. The index can lag behind GitHub.
 
 ```r
