@@ -7,7 +7,7 @@ Check SDK linkage only for the Cubert reader. No camera, acquisition,
 external process or input file is opened.
 }
 \usage{
-hyperloom_preflight(steps = NULL)
+hyperloom_preflight(steps = NULL, extended = FALSE)
 }
 \arguments{
 \item{steps}{Distinct step names in the desired order. The default checks
@@ -17,6 +17,10 @@ for a TIVITA evidence audit, \code{response} for spectral matching,
 rendering, \code{layers} for overlapping masks, \code{stability} for
 segmentation agreement, \code{assessment} for external splits, and
 \code{registration} for exact QuPath pixel centres.}
+\item{extended}{If \code{TRUE}, additionally check SDK identity, band
+coverage, response fitting and validation, continuous runs, mask counts
+and grouped prediction sets for the requested steps. Defaults to
+\code{FALSE} to preserve the original workflow checks.}
 }
 \value{
 A data frame in requested order with step, package, active version, required
@@ -27,7 +31,7 @@ of runtime compatibility, quality, calibration or model validity.
 \code{qualified} is always false.
 }
 \examples{
-hyperloom_preflight(c("reference", "layers"))
+hyperloom_preflight(c("reference", "layers"), extended = TRUE)
 hyperloom_preflight(c("acquisition", "temporal", "display"))
 }
 \seealso{\code{\link{hyperloom_capabilities}}}

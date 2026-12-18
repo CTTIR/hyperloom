@@ -14,7 +14,24 @@
   registration = list("qupflowR", qp_hsi_centres = c("points", "record", "expected"))
 )
 
-hyperloom_preflight <- function(steps = NULL) {
+.extended_interfaces <- list(
+  acquisition = list(cuvis_require_sdk = c("version", "sha256")),
+  reference = list(tivis_band_coverage = c("window", "mask", "expected_qc")),
+  response = list(
+    hs_response_weights = c("response_nm", "native", "target"),
+    hs_response_protocol = c("first", "second", "standards", "margins"),
+    hs_response_audit = c("protocol", "registration", "spectra", "reference_std")),
+  temporal = list(hv_time_runs = c("x", "max_gap", "min_frames", "flags"),
+                  hv_track = c("block", "max_gap")),
+  layers = list(at_compare_mask_counts = c("layers", "grid", "reference", "policy")),
+  assessment = list(hm_transfer_fit = c("data", "task", "calibration", "aliases"),
+                    hm_transfer_report = c("predictions", "reference"))
+)
+
+hyperloom_preflight <- function(steps = NULL, extended = FALSE) {
+  if (!identical(extended, TRUE) && !identical(extended, FALSE)) {
+    cli::cli_abort("Use TRUE or FALSE for extended.", class = "hyperloom_step_error")
+  }
   if (is.null(steps)) steps <- names(.interfaces)
   if (!is.character(steps) || !is.null(dim(steps)) || !length(steps) ||
       anyNA(steps) || anyDuplicated(steps) || !all(steps %in% names(.interfaces))) {
@@ -25,6 +42,7 @@ hyperloom_preflight <- function(steps = NULL) {
     requirements <- .interfaces[[step]]
     pkg <- requirements[[1L]]
     api <- requirements[-1L]
+    if (extended) api <- c(api, .extended_interfaces[[step]])
     installed <- find.package(pkg, quiet = TRUE)
     ready <- length(installed) == 1L && requireNamespace(pkg, quietly = TRUE)
     active <- ready && identical(normalizePath(installed),

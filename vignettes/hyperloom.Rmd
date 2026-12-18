@@ -44,10 +44,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 **CTTIR · Hyperspectral imaging** · [hyperloom](https://github.com/CTTIR/hyperloom) · [Suite](https://github.com/CTTIR/hyperloom)
 
-Follow one synthetic acquisition from an indexed read to a figure, a
-segmentation input and a modelling table. All examples run without a
-camera or study data. Keep the original frame key and count exclusions
-before comparing two routes.
+A single synthetic acquisition is used to illustrate indexed reading, figure
+preparation and the derivation of inputs for segmentation and modelling. All
+examples run without a camera or study data. Keep the original frame key and
+count exclusions before comparing two routes.
 
 ## Choose a starting point
 
@@ -64,9 +64,9 @@ before comparing two routes.
 
 ## Inspect before attaching
 
-Use `hyperloom::hyperloom_status()` to inspect versions without changing
-the search path. A remote revision is present only when the installer
-recorded it. Archive the table and your project lockfile with the analysis.
+Use `hyperloom::hyperloom_status()` to inspect versions without changing the
+search path. A remote revision is present only when the installer recorded it.
+Archive the table and the project lockfile with the analysis.
 
 ```{r versions}
 hyperloom::hyperloom_status()[c("package", "version", "attached")]
@@ -91,9 +91,9 @@ installation checks while access to Cubert files requires a linked build.
 ## Verify the interfaces used in the analysis
 
 Two installations can report the same version while providing different
-functions. Check just the steps you need before reading a recording. The
-first table checks two separate acquisition routes. The second follows
-the temporal analysis into plotting and segmentation.
+functions. Before reading a recording, check only the steps required for the
+analysis. The first table checks two separate acquisition routes. The second
+follows the temporal analysis into plotting and segmentation.
 
 ```{r workflow-steps}
 inputs <- hyperloom_preflight(c("acquisition", "reference", "response"))
@@ -111,11 +111,34 @@ independently designated holdouts. Declare any shared animal or acquisition
 identities before training. Neither a readable source nor a successful
 software check establishes independence or calibration.
 
+### Verify the extended analysis before opening a study
+
+```{r extended-interfaces}
+review <- hyperloom_preflight(extended = TRUE)
+review[c("step", "available", "missing")]
+```
+
+Read any reported missing interfaces before proceeding. The extended
+check keeps the same nine steps, so a saved report can be compared
+across workstations.
+
+| Step | Evidence to keep |
+|:--|:--|
+| Acquisition | Run `cuvis_require_sdk()` after initialisation with an independently approved build and, on Linux, its library hash. |
+| Reference | Use `tivis_band_coverage()` to locate missing samples before summarising a region. |
+| Response | Fit weights using the response curves alone. Register independent standards and tolerances with `hs_response_protocol()` before `hs_response_audit()`. |
+| Temporal | Use `hv_time_runs()` to identify uninterrupted observations with a prespecified maximum interval. Check processed quality before tracking. |
+| Layers | Call `at_compare_mask_counts()` for each acquisition and annotator. Retain unmatched labels for review. |
+| Assessment | Separate source fitting, source calibration and external animals. Use `hm_transfer_report()` to report errors alongside withheld predictions. |
+
+An instrument change can invalidate a previously tested protocol even
+when every interface is available.
+
 ## Read slots in requested order
 
-The synthetic source has two rows, three columns, two bands and two
-physical slots. We request slot 2 first and restrict the read to one
-pixel. Timing stays attached to the original slot regardless of order.
+The synthetic source has two rows, three columns, two bands and two physical
+slots. Slot 2 is requested first and the read is restricted to one pixel.
+Timing stays attached to the original slot regardless of order.
 
 ```{r slots}
 signal <- array(1:24, c(2, 3, 2, 2))

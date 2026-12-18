@@ -62,6 +62,9 @@ freeze the member builds.
 
 Check `hyperloom_preflight()` when moving a project between machines.
 It identifies missing interfaces even when version numbers agree.
+Use `hyperloom_preflight(extended = TRUE)` to include SDK identity,
+band coverage, spectral response validation, temporal continuity, label
+counts and grouped prediction sets.
 An available reader still needs a test on the recording. Keep camera
 flags, support masks and calibration records with the analysis.
 
