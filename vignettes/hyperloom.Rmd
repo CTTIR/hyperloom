@@ -111,6 +111,29 @@ independently designated holdouts. Declare any shared animal or acquisition
 identities before training. Neither a readable source nor a successful
 software check establishes independence or calibration.
 
+### Verify the extended analysis before opening a study
+
+```{r extended-interfaces}
+review <- hyperloom_preflight(extended = TRUE)
+review[c("step", "available", "missing")]
+```
+
+Read any reported missing interfaces before proceeding. The extended
+check keeps the same nine steps, so a saved report can be compared
+across workstations.
+
+| Step | Evidence to keep |
+|:--|:--|
+| Acquisition | Run `cuvis_require_sdk()` after initialisation with an independently approved build and, on Linux, its library hash. |
+| Reference | Use `tivis_band_coverage()` to locate missing samples before summarising a region. |
+| Response | Fit weights using the response curves alone. Register independent standards and tolerances with `hs_response_protocol()` before `hs_response_audit()`. |
+| Temporal | Use `hv_time_runs()` to identify uninterrupted observations with a prespecified maximum interval. Check processed quality before tracking. |
+| Layers | Call `at_compare_mask_counts()` for each acquisition and annotator. Retain unmatched labels for review. |
+| Assessment | Separate source fitting, source calibration and external animals. Use `hm_transfer_report()` to report errors alongside withheld predictions. |
+
+An instrument change can invalidate a previously tested protocol even
+when every interface is available.
+
 ## Read slots in requested order
 
 The synthetic source has two rows, three columns, two bands and two

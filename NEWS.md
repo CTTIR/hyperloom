@@ -1,5 +1,8 @@
 # hyperloom 0.4.0
 
+* `hyperloom_preflight(extended = TRUE)` checks the new evidence,
+  temporal and transfer interfaces without changing the default checks.
+
 * Check the exact interfaces needed for each analysis with
   `hyperloom_preflight()`. Older member builds can share a version number.
 
