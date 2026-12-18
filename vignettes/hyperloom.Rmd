@@ -44,10 +44,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 **CTTIR · Hyperspectral imaging** · [hyperloom](https://github.com/CTTIR/hyperloom) · [Suite](https://github.com/CTTIR/hyperloom)
 
-Follow one synthetic acquisition from an indexed read to a figure, a
-segmentation input and a modelling table. All examples run without a
-camera or study data. Keep the original frame key and count exclusions
-before comparing two routes.
+A single synthetic acquisition is used to illustrate indexed reading, figure
+preparation and the derivation of inputs for segmentation and modelling. All
+examples run without a camera or study data. Keep the original frame key and
+count exclusions before comparing two routes.
 
 ## Choose a starting point
 
@@ -64,9 +64,9 @@ before comparing two routes.
 
 ## Inspect before attaching
 
-Use `hyperloom::hyperloom_status()` to inspect versions without changing
-the search path. A remote revision is present only when the installer
-recorded it. Archive the table and your project lockfile with the analysis.
+Use `hyperloom::hyperloom_status()` to inspect versions without changing the
+search path. A remote revision is present only when the installer recorded it.
+Archive the table and the project lockfile with the analysis.
 
 ```{r versions}
 hyperloom::hyperloom_status()[c("package", "version", "attached")]
@@ -91,9 +91,9 @@ installation checks while access to Cubert files requires a linked build.
 ## Verify the interfaces used in the analysis
 
 Two installations can report the same version while providing different
-functions. Check just the steps you need before reading a recording. The
-first table checks two separate acquisition routes. The second follows
-the temporal analysis into plotting and segmentation.
+functions. Before reading a recording, check only the steps required for the
+analysis. The first table checks two separate acquisition routes. The second
+follows the temporal analysis into plotting and segmentation.
 
 ```{r workflow-steps}
 inputs <- hyperloom_preflight(c("acquisition", "reference", "response"))
@@ -136,9 +136,9 @@ when every interface is available.
 
 ## Read slots in requested order
 
-The synthetic source has two rows, three columns, two bands and two
-physical slots. We request slot 2 first and restrict the read to one
-pixel. Timing stays attached to the original slot regardless of order.
+The synthetic source has two rows, three columns, two bands and two physical
+slots. Slot 2 is requested first and the read is restricted to one pixel.
+Timing stays attached to the original slot regardless of order.
 
 ```{r slots}
 signal <- array(1:24, c(2, 3, 2, 2))
