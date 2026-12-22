@@ -11,10 +11,8 @@ Authors@R: c(
     person("Axel", "Franke", role = "aut"),
     person("Konrad", "Steinestel", role = "aut"),
     person("Lars", "Anderson", role = "aut"),
-    person("Hajo", "Haase", role = "aut"),
     person("Vinzent", "Forstmeier", role = "aut"),
     person("Michael", "Hannemann", role = "aut"),
-    person("Simone", "Rothmiller", role = "aut"),
     person("Alexander", "Studier-Fischer", role = "aut")
   )
 Description: Provides an installation framework for the CTTIR hyperspectral
