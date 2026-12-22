@@ -4,7 +4,7 @@ Title: CTTIR Hyperspectral Imaging Suite
 Version: 0.4.0
 Authors@R: person("R.", "Heller", email = "raban.heller@uni-ulm.de",
     role = c("aut", "cre", "cph"),
-      comment = c(affiliation = "Ulm University"))
+      comment = c(ORCID = "0000-0001-8006-9742", affiliation = "Ulm University"))
 Description: Installs and attaches nine packages for hyperspectral imaging.
     Inspect TIVITA scans and Cubert recordings, process spectra, replay video,
     render images, review annotations, segment regions, fit models and check
